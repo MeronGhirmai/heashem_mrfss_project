@@ -2,7 +2,7 @@
 
 ## Must be answered before launch
 
-1. **Plain Sesame allergy conflict.** The jar label says "Nut Free". The client's brief calls it "a peanut and sesame spread". Online orders for it are switched off, and the site shows a label close-up without the badge. If it contains peanuts, the label itself needs correcting.
+1. **Plain Sesame allergy conflict.** The jar label says "Nut Free". The client's brief calls it "a peanut and sesame spread". Online orders for it are switched off. The jar photo on the site shows the badge for now, and needs replacing once the label is settled. If it contains peanuts, the label itself needs correcting.
 2. **Prices** in UGX. Until a price is entered, that product cannot be ordered online.
 3. **An email address** for orders, and who receives each type of enquiry.
 4. **Delivery** areas and fees.

@@ -23,7 +23,7 @@ const ENQUIRY = {
   training: 'Asking about training or consultancy',
   other: 'Something else',
 };
-const CUTOUTS = ['plain', 'chunky', 'spicy', 'sesame-peanut'];
+const CUTOUTS = ['plain', 'chunky', 'spicy', 'sesame-peanut', 'plain-sesame'];
 
 export function createApp(config) {
   const db = openDb(config.dataDir);
@@ -63,8 +63,6 @@ export function createApp(config) {
   const settings = () => Object.fromEntries(db.prepare('SELECT key,value FROM settings').all().map((r) => [r.key, r.value]));
   const image = (p) => {
     if (p.photo) return { src: p.photo, small: p.photo, cut: false };
-    // Label close-up only: the full jar shows a "Nut Free" badge the client has not confirmed
-    if (p.slug === 'plain-sesame') return { src: '/img/plain-sesame-label.webp', small: '/img/plain-sesame-label.webp', cut: false };
     if (CUTOUTS.includes(p.slug)) return { src: `/img/${p.slug}-720.webp`, small: `/img/${p.slug}-360.webp`, cut: true };
     return null;
   };

@@ -1,0 +1,14 @@
+<section class="wrap section narrow"><h1>Your cart</h1>
+<% if (!cart.items.length) { %><p class="lead">Nothing in here yet.</p><p><a class="btn" href="/shop">Shop peanut butter</a></p>
+<% } else { %>
+<ul class="cart"><% cart.items.forEach((i) => { %><li>
+  <span class="cart-img" style="background:<%= i.color %>"><% if (i.img) { %><img src="<%= i.img.small %>" alt=""><% } %></span>
+  <div><strong><a href="/shop/<%= i.slug %>"><%= i.name %></a></strong><br><%= i.label %>, <%= money(i.price) %> each
+  <% if (i.short) { %><p class="err">Only <%= i.stock %> left. Please lower the quantity.</p><% } %></div>
+  <form method="post" action="/cart/update"><input type="hidden" name="variant" value="<%= i.id %>"><label>Quantity <input type="number" name="qty" value="<%= i.qty %>" min="0" max="50" inputmode="numeric"></label><button class="link">Update</button></form>
+  <form method="post" action="/cart/update"><input type="hidden" name="variant" value="<%= i.id %>"><input type="hidden" name="qty" value="0"><button class="link" aria-label="Remove <%= i.name %>">Remove</button></form>
+  <b class="line-total"><%= money(i.total) %></b></li><% }) %></ul>
+<p class="sum"><span>Products</span><b><%= money(cart.subtotal) %></b></p>
+<p>The delivery fee is separate. <%= areas.length ? 'You will see it on the next page if we have a set fee for your area.' : 'We agree it with you before you pay.' %></p>
+<p class="actions"><% if (!cart.items.some((i) => i.short)) { %><a class="btn" href="/checkout">Go to checkout</a><% } %><a class="btn btn-line-dark" href="/shop">Keep shopping</a></p>
+<% } %></section>

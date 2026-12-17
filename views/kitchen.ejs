@@ -1,0 +1,6 @@
+<section class="page-head"><div class="wrap"><h1>Hashem’s Kitchen</h1><p>Everyday food, the way Uganda already enjoys peanuts. On bread, in porridge, with bananas, or as a sauce.</p></div></section>
+<section class="wrap section">
+<% if (recipes.length) { %><h2>Recipes</h2><div class="recipe-grid"><% recipes.forEach((r) => { %><%- include('partials/recipe-card', { r }) %><% }) %></div>
+<% } else { %><h2>Easy ways to start</h2><p class="lead">Spread it on bread. Eat it with bananas. Blend it into a smoothie.</p><p><a class="btn" href="/shop">Shop peanut butter</a></p><% } %></section>
+<% const guide = products.filter((p) => p.bestFor); if (guide.length) { %><section class="wrap section"><h2>Which flavour for what?</h2><%- include('partials/guide', { guide }) %></section><% } %>
+<section class="wrap section slim"><p class="actions"><a class="btn" href="/shop">Shop the flavours</a></p></section>

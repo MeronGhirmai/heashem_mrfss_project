@@ -1,0 +1,45 @@
+<% const [a, ...b] = s.tagline.split(/(?<=\.)\s+/); const hero = ['chunky', 'plain', 'spicy'].map((x) => products.find((p) => p.slug === x)).filter((p) => p && p.img); %>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1><%= a %><% if (b.length) { %> <span><%= b.join(' ') %></span><% } %></h1>
+      <p>Ugandan peanut butter in five flavours, made from locally grown peanuts.</p>
+      <p class="actions"><a class="btn btn-light" href="/shop">Shop peanut butter</a><a class="btn btn-line" href="/partnerships">Partner with us</a></p>
+    </div>
+    <div class="hero-jars">
+      <%- include('partials/rays') %>
+      <% hero.forEach((p, i) => { %><img class="jar-<%= i %>" src="<%= p.img.src %>" <% if (p.img.cut) { %>srcset="<%= p.img.small %> 360w, <%= p.img.src %> 720w" sizes="(max-width: 800px) 38vw, 260px" width="720" height="1219"<% } %> alt="Jar of Hashem’s <%= p.name %> peanut butter"><% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Five flavours, each made for something different</h2>
+  <div class="tiles"><% products.forEach((p) => { %><%- include('partials/tile', { p }) %><% }) %></div>
+</section>
+
+<section class="why">
+  <div class="wrap section">
+    <h2>Why Hashem’s</h2>
+    <dl>
+      <div><dt>Local peanuts</dt><dd>We turn locally grown peanuts into food people want to eat.</dd></div>
+      <div><dt>Simple products</dt><dd>No added sugar. No artificial flavours. No preservatives. No added vegetable oil. It says so on every jar.</dd></div>
+      <div><dt>Nutrition</dt><dd>We want nutritious peanut foods to be easier to get, especially for children and families.</dd></div>
+      <div><dt>Food safety</dt><dd>Safety starts with how peanuts are grown and stored. <a href="/food-safety">What to ask about your food</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="head-row"><h2>From Hashem’s Kitchen</h2><a href="/kitchen">See the Kitchen</a></div>
+  <% if (recipes.length) { %><div class="recipe-grid"><% recipes.forEach((r) => { %><%- include('partials/recipe-card', { r }) %><% }) %></div>
+  <% } else { %><p class="lead">On bread, with bananas, in a smoothie. Peanut butter fits into food you already make.</p><% } %>
+</section>
+
+<section class="partner-band">
+  <div class="wrap">
+    <div><h2>More than a jar</h2>
+    <p>Baruch Hashem is building a business that connects farmers, families, food processing and training. Some of that is happening today. Some of it is still a plan, and we say which is which.</p></div>
+    <p class="actions"><a class="btn" href="/impact">See what we do now</a><a class="btn btn-line-dark" href="/contact">Partner with us</a></p>
+  </div>
+</section>

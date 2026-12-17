@@ -1,0 +1,15 @@
+<h1><%= p.name %></h1><% if (error) { %><p class="alert" role="alert">Not saved. Prices and stock must be whole numbers, and every size needs a name.</p><% } %>
+<% if (p.slug === 'plain-sesame') { %><p class="alert">Check before selling: the jar label says “Nut Free”, but the product description says it contains peanuts. Confirm which is right, and correct the label or the allergy note, before you tick “Can be ordered”.</p><% } %>
+<form method="post" enctype="multipart/form-data">
+<h2>Sizes, prices and stock</h2><p>Leave the price empty to stop online orders for that size. Leave stock empty if you do not want to count it.</p>
+<div class="scroll"><table><thead><tr><th>Size</th><th>Price (UGX)</th><th>In stock</th><th>Show</th></tr></thead><tbody><% variants.forEach((v) => { %><tr><td><input name="label_<%= v.id %>" value="<%= v.label %>" aria-label="Size"></td><td><input name="price_<%= v.id %>" value="<%= v.price ?? '' %>" inputmode="numeric" aria-label="Price"></td><td><input name="stock_<%= v.id %>" value="<%= v.stock ?? '' %>" inputmode="numeric" aria-label="Stock"></td><td><input type="checkbox" name="active_<%= v.id %>" <%= v.active ? 'checked' : '' %> aria-label="Show this size"></td></tr><% }) %>
+<tr><td><input name="label_new" placeholder="Add a size" aria-label="New size"></td><td><input name="price_new" inputmode="numeric" aria-label="New size price"></td><td><input name="stock_new" inputmode="numeric" aria-label="New size stock"></td><td></td></tr></tbody></table></div>
+<div class="narrow"><h2>Details</h2>
+<div class="field"><label for="name">Name</label><input id="name" name="name" value="<%= p.name %>" required></div>
+<div class="field"><label for="description">Description</label><textarea id="description" name="description" rows="2"><%= p.description %></textarea></div>
+<div class="field"><label for="best_for">Best for</label><textarea id="best_for" name="best_for" rows="2"><%= p.best_for %></textarea></div><label class="check"><input type="checkbox" name="best_for_approved" <%= p.best_for_approved ? 'checked' : '' %>> “Best for” is approved and can be shown</label>
+<div class="field"><label for="contents">Ingredients</label><textarea id="contents" name="contents" rows="2"><%= p.contents %></textarea><small>Copy these from the label.</small></div>
+<div class="field"><label for="allergy">Allergy note</label><input id="allergy" name="allergy" value="<%= p.allergy %>"></div>
+<div class="field"><label for="photo">New photo</label><input id="photo" name="photo" type="file" accept="image/*"></div><% if (p.photo) { %><p><img src="<%= p.photo %>" alt="Current photo" width="140"></p><label class="check"><input type="checkbox" name="remove_photo"> Remove this photo</label><% } %>
+<label class="check"><input type="checkbox" name="visible" <%= p.visible ? 'checked' : '' %>> Show on the site</label><label class="check"><input type="checkbox" name="orderable" <%= p.orderable ? 'checked' : '' %>> Can be ordered</label>
+<button class="btn">Save product</button></div></form>

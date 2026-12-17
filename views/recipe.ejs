@@ -1,0 +1,10 @@
+<article class="wrap section recipe">
+<p class="crumb"><a href="/kitchen">Hashem’s Kitchen</a></p>
+<h1><%= r.title %> <% if (!r.approved) { %><span class="draft">Draft</span><% } %></h1>
+<p class="lead"><%= r.intro %></p>
+<% if (r.photo) { %><img class="recipe-photo" src="<%= r.photo %>" alt="<%= r.title %>"><% } %>
+<p class="meta"><span><b>Time</b> <%= r.prep %></span><span><b>Serves</b> <%= r.servings %></span><% if (uses.length) { %><span><b>Flavour</b> <%= uses.map((u) => u.name).join(' or ') %></span><% } %></p>
+<div class="recipe-cols"><section><h2>Ingredients</h2><ul><% lines(r.ingredients).forEach((i) => { %><li><%= i %></li><% }) %></ul></section>
+<section><h2>Method</h2><ol><% lines(r.steps).forEach((i) => { %><li><%= i %></li><% }) %></ol></section></div>
+<p class="actions"><% uses.forEach((u) => { %><a class="btn" style="background:<%= u.color %>;color:<%= u.ink %>" href="/shop/<%= u.slug %>">Buy <%= u.name %></a><% }) %></p>
+</article>

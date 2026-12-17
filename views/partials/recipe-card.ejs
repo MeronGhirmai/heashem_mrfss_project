@@ -1,0 +1,8 @@
+<a class="recipe-card" href="/kitchen/<%= r.slug %>">
+  <% if (r.photo) { %><img src="<%= r.photo %>" alt="" loading="lazy"><% } %>
+  <span class="swatches" aria-hidden="true"><% r.flavours.split(',').forEach((f) => { const p = products.find((x) => x.slug === f); if (p) { %><i style="background:<%= p.color %>"></i><% } }) %></span>
+  <strong><%= r.title %></strong>
+  <% if (!r.approved) { %><span class="draft">Draft</span><% } %>
+  <span><%= r.intro %></span>
+  <small><%= r.prep %><%= r.servings ? ', serves ' + r.servings : '' %></small>
+</a>

@@ -1,0 +1,8 @@
+<% const t = locals.type || 'text'; const err = errors[name]; %>
+<div class="field<%= err ? ' bad' : '' %>">
+  <label for="<%= name %>"><%= label %><% if (locals.optional) { %> <small>(optional)</small><% } %></label>
+  <% if (locals.hint) { %><small id="<%= name %>-h"><%= hint %></small><% } %>
+  <% if (t === 'textarea') { %><textarea id="<%= name %>" name="<%= name %>" rows="<%= locals.rows || 3 %>" <%= locals.optional ? '' : 'required' %> <% if (err) { %>aria-invalid="true" aria-describedby="<%= name %>-e"<% } %>><%= f[name] || '' %></textarea>
+  <% } else { %><input id="<%= name %>" name="<%= name %>" type="<%= t %>" value="<%= f[name] || '' %>" <%= locals.optional ? '' : 'required' %> <% if (locals.auto) { %>autocomplete="<%= auto %>"<% } %> <% if (locals.list) { %>list="<%= list %>"<% } %> <% if (err) { %>aria-invalid="true" aria-describedby="<%= name %>-e"<% } %>><% } %>
+  <% if (err) { %><p class="err" id="<%= name %>-e"><%= err %></p><% } %>
+</div>

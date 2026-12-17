@@ -1,0 +1,3 @@
+<% const links = [['Facebook', s.facebook], ['Instagram', s.instagram], ['TikTok', s.tiktok]].filter((l) => l[1]); %>
+<% if (links.length) { %><p class="social"><% links.forEach((l) => { %><a href="<%= l[1] %>" rel="noopener"><%= l[0] %></a> <% }) %></p>
+<% } else if (s.social_handle) { %><p class="social"><%= s.social_handle %> on Facebook, Instagram and TikTok</p><% } %>

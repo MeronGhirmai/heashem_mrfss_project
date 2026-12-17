@@ -1,0 +1,3 @@
+<dl class="guide"><% guide.forEach((p) => { %>
+  <div style="--c:<%= p.color %>"><dt><a href="/shop/<%= p.slug %>"><%= p.name %></a></dt><dd><%= p.bestFor %> <% if (!p.best_for_approved) { %><span class="draft">Draft</span><% } %></dd></div><% }) %>
+</dl>

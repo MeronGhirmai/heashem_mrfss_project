@@ -1,0 +1,29 @@
+<section class="product" style="--c:<%= p.color %>;--ink:<%= p.ink %>">
+  <div class="product-stage<%= p.img && !p.img.cut ? ' flat' : '' %>"><% if (p.img) { %><% if (p.img.cut) { %><%- include('partials/rays') %><% } %><img src="<%= p.img.src %>" alt="Hashem’s <%= p.name %>" <% if (p.img.cut) { %>width="720" height="1219"<% } %>><% } %></div>
+  <div class="product-info">
+    <p class="crumb"><a href="/shop">Shop</a></p>
+    <h1><%= p.name %></h1>
+    <p class="lead"><%= p.description %></p>
+    <% if (p.bestFor) { %><p><strong>Best for:</strong> <%= p.bestFor %> <% if (!p.best_for_approved) { %><span class="draft">Draft</span><% } %></p><% } %>
+    <% if (p.canBuy) { const firstBuy = p.variants.find((v) => v.canBuy); %>
+    <form method="post" action="/cart/add" class="buy">
+      <fieldset><legend>Size</legend><% p.variants.filter((v) => v.price > 0).forEach((v) => { %>
+        <label class="pick"><input type="radio" name="variant" value="<%= v.id %>" <%= v.id === firstBuy.id ? 'checked' : '' %> <%= v.canBuy ? '' : 'disabled' %>><span><%= v.label %> <b><%= v.canBuy ? money(v.price) : 'Out of stock' %></b></span></label><% }) %></fieldset>
+      <label class="qty">Quantity <input type="number" name="qty" value="1" min="1" max="50" inputmode="numeric"></label>
+      <button class="btn">Add to cart</button>
+    </form>
+    <% } else if (!p.orderable) { %>
+      <p class="note">You cannot order this one online yet. <a href="/contact?type=customer">Ask us about it</a>.</p>
+    <% } else { %>
+      <p class="note"><%= p.soldOut ? 'This flavour is out of stock right now.' : 'The online price is being set.' %></p>
+      <% if (wa) { %><p><a class="btn" href="<%= waLink('Hello, I would like to ask about Hashem’s ' + p.name + '.') %>">Ask on WhatsApp</a></p><% } %>
+    <% } %>
+    <dl class="facts">
+      <div><dt>Pack sizes</dt><dd><%= p.variants.map((v) => v.label).join(', ') %></dd></div>
+      <% if (p.contents) { %><div><dt>Ingredients</dt><dd><%= p.contents %></dd></div><% } %>
+      <% if (p.allergy) { %><div class="allergy"><dt>Allergy note</dt><dd><%= p.allergy %> Always read the label.</dd></div><% } %>
+    </dl>
+  </div>
+</section>
+<% if (recipes.length) { %><section class="wrap section"><h2>Cook with <%= p.name %></h2><div class="recipe-grid"><% recipes.slice(0, 3).forEach((r) => { %><%- include('partials/recipe-card', { r, products: [p, ...others] }) %><% }) %></div></section><% } %>
+<section class="wrap section"><h2>Other flavours</h2><div class="tiles four"><% others.forEach((o) => { %><%- include('partials/tile', { p: o }) %><% }) %></div></section>

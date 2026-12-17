@@ -1,0 +1,9 @@
+<section class="wrap section narrow"><h1>Thank you, <%= o.name.split(' ')[0] %>. We have your order.</h1>
+<p class="lead">Your order number is <strong><%= o.id %></strong>. We will contact you on <%= o.phone %> to confirm delivery and payment. Please do not pay until we have confirmed.</p>
+<% if (o.status === 'cancelled') { %><p class="alert">This order has been cancelled.</p><% } %>
+<div class="summary"><ul><% items.forEach((i) => { %><li><span><%= i.qty %> × <%= i.name %> <%= i.label %></span><b><%= money(i.price * i.qty) %></b></li><% }) %></ul>
+<p class="sum"><span>Products</span><b><%= money(o.subtotal) %></b></p>
+<p class="sum"><span>Delivery</span><b><%= o.delivery_fee === null ? 'To be agreed' : money(o.delivery_fee) %></b></p>
+<% if (o.delivery_fee !== null) { %><p class="sum"><span>Total</span><b><%= money(o.subtotal + o.delivery_fee) %></b></p><% } %>
+<p>Payment: <%= PAYMENT[o.payment] %></p></div>
+<p class="actions"><% if (wa) { %><a class="btn" href="<%= waLink('Hello, I have a question about my order number ' + o.id + '.') %>">Ask about this order on WhatsApp</a><% } %><a class="btn btn-line-dark" href="/kitchen">Visit Hashem’s Kitchen</a></p></section>

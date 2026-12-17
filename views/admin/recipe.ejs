@@ -1,0 +1,9 @@
+<h1><%= r.title %></h1><form method="post" enctype="multipart/form-data" class="narrow">
+<div class="field"><label for="title">Name</label><input id="title" name="title" value="<%= r.title %>" required></div>
+<div class="field"><label for="intro">Short introduction</label><textarea id="intro" name="intro" rows="2"><%= r.intro %></textarea></div>
+<fieldset class="field"><legend>Flavours used</legend><% flavours.forEach((f) => { %><label class="check"><input type="checkbox" name="flavours" value="<%= f.slug %>" <%= r.flavours.split(',').includes(f.slug) ? 'checked' : '' %>> <%= f.name %></label><% }) %></fieldset>
+<div class="field"><label for="prep">Time</label><input id="prep" name="prep" value="<%= r.prep %>"></div><div class="field"><label for="servings">Serves</label><input id="servings" name="servings" value="<%= r.servings %>"></div>
+<div class="field"><label for="ingredients">Ingredients, one per line</label><textarea id="ingredients" name="ingredients" rows="7"><%= r.ingredients %></textarea></div><div class="field"><label for="steps">Steps, one per line</label><textarea id="steps" name="steps" rows="9"><%= r.steps %></textarea></div>
+<div class="field"><label for="photo">New photo</label><input id="photo" name="photo" type="file" accept="image/*"><small>Use a real photo of this recipe.</small></div><% if (r.photo) { %><p><img src="<%= r.photo %>" alt="Current photo" width="200"></p><label class="check"><input type="checkbox" name="remove_photo"> Remove this photo</label><% } %>
+<label class="check"><input type="checkbox" name="approved" <%= r.approved ? 'checked' : '' %>> Approved: show on the live site</label><button class="btn">Save recipe</button>
+<details><summary>Delete this recipe</summary><p>This cannot be undone.</p><button class="btn btn-line-dark" name="delete" value="yes">Delete recipe</button></details></form>

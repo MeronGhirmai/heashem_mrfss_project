@@ -1,0 +1,22 @@
+<section class="wrap section checkout">
+<div><h1>Checkout</h1>
+<% if (Object.keys(errors).length) { %><p class="alert" role="alert"><%= errors.form || 'Some details need fixing. They are marked below.' %></p><% } %>
+<form method="post" action="/checkout">
+  <input type="hidden" name="key" value="<%= key %>">
+  <%- include('partials/field', { name: 'name', label: 'Your name', auto: 'name' }) %>
+  <%- include('partials/field', { name: 'phone', label: 'Phone number', type: 'tel', auto: 'tel', hint: 'We call or message this number to confirm your order.' }) %>
+  <%- include('partials/field', { name: 'email', label: 'Email', type: 'email', auto: 'email', optional: true, hint: 'Add it if you want a confirmation by email.' }) %>
+  <% if (areas.length) { %><datalist id="areas"><% areas.forEach((a) => { %><option value="<%= a.name %>"><%= a.fee === null ? '' : money(a.fee) %></option><% }) %></datalist>
+  <ul class="areas"><% areas.forEach((a) => { %><li><%= a.name %>: <%= a.fee === null ? 'fee to be agreed' : money(a.fee) %></li><% }) %></ul><% } %>
+  <%- include('partials/field', { name: 'area', label: 'Delivery area', auto: 'address-level2', hint: 'Your town or part of the city.', list: areas.length ? 'areas' : '' }) %>
+  <%- include('partials/field', { name: 'address', label: 'Address or landmark', type: 'textarea', rows: 2 }) %>
+  <%- include('partials/field', { name: 'notes', label: 'Delivery notes', type: 'textarea', rows: 2, optional: true }) %>
+  <fieldset class="field<%= errors.payment ? ' bad' : '' %>"><legend>How would you like to pay?</legend>
+    <small>You do not pay now. We confirm your order first, then arrange payment.</small>
+    <% for (const [k, v] of Object.entries(PAYMENT)) { %><label class="pick"><input type="radio" name="payment" value="<%= k %>" <%= f.payment === k ? 'checked' : '' %> required><span><%= v %></span></label><% } %>
+    <% if (errors.payment) { %><p class="err"><%= errors.payment %></p><% } %></fieldset>
+  <button class="btn">Place order</button>
+</form></div>
+<aside class="summary"><h2>Your order</h2><ul><% cart.items.forEach((i) => { %><li><span><%= i.qty %> × <%= i.name %> <%= i.label %></span><b><%= money(i.total) %></b></li><% }) %></ul>
+<p class="sum"><span>Products</span><b><%= money(cart.subtotal) %></b></p><p>Delivery fee: <%= areas.some((a) => a.fee !== null) ? 'set by area, or agreed with you' : 'agreed with you before you pay' %>.</p><p><a href="/cart">Change your cart</a></p></aside>
+</section>

@@ -1,0 +1,10 @@
+<% const on = (u) => path === u || path.startsWith(u + '/') ? 'aria-current="page"' : ''; %>
+<a href="/shop" <%- on('/shop') %>>Shop</a>
+<a href="/kitchen" <%- on('/kitchen') %>>Hashem’s Kitchen</a>
+<a href="/food-safety" <%- on('/food-safety') %>>Food safety</a>
+<a href="/about" <%- on('/about') %>>About</a>
+<a href="/impact" <%- on('/impact') %>>Impact</a>
+<a href="/farmers" <%- on('/farmers') %>>Farmers</a>
+<a href="/training" <%- on('/training') %>>Training</a>
+<a href="/partnerships" <%- on('/partnerships') %>>Partnerships</a>
+<a href="/contact" <%- on('/contact') %>>Contact</a>

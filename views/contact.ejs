@@ -1,0 +1,20 @@
+<section class="wrap section checkout"><div><h1>Contact and partner with us</h1>
+<% if (sent) { %><p class="alert good" role="status"><strong>Thank you. We have your message.</strong> We will reply using the contact details you gave us.</p><p class="actions"><a class="btn" href="/shop">Shop peanut butter</a></p>
+<% } else { %>
+<% if (Object.keys(errors).length) { %><p class="alert" role="alert"><%= errors.form || 'Some details need fixing. They are marked below.' %></p><% } %>
+<form method="post" action="/contact">
+<fieldset class="field<%= errors.type ? ' bad' : '' %>"><legend>First, who are you?</legend><div class="picks"><% for (const [k, v] of Object.entries(ENQUIRY)) { %><label class="pick"><input type="radio" name="type" value="<%= k %>" <%= f.type === k ? 'checked' : '' %> required><span><%= v %></span></label><% } %></div><% if (errors.type) { %><p class="err"><%= errors.type %></p><% } %></fieldset>
+<%- include('partials/field', { name: 'name', label: 'Your name', auto: 'name' }) %>
+<%- include('partials/field', { name: 'organisation', label: 'Organisation', auto: 'organization', optional: true }) %>
+<p class="field"><small>Give us a phone number or an email, so we can reply.</small></p>
+<%- include('partials/field', { name: 'phone', label: 'Phone number', type: 'tel', auto: 'tel', optional: true }) %>
+<%- include('partials/field', { name: 'email', label: 'Email', type: 'email', auto: 'email', optional: true }) %>
+<%- include('partials/field', { name: 'message', label: 'Your message', type: 'textarea', rows: 5 }) %>
+<div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn">Send message</button></form><% } %></div>
+<aside class="summary"><h2>Other ways to reach us</h2>
+<% if (wa) { %><p><a class="btn btn-line-dark" href="<%= waLink('Hello, I have a question for Baruch Hashem.') %>">WhatsApp <%= s.whatsapp %></a></p><% } %>
+<% if (s.phone) { %><p>Phone: <a href="tel:<%= s.phone.replace(/[^+\d]/g, '') %>"><%= s.phone %></a></p><% } %>
+<% if (s.email) { %><p>Email: <a href="mailto:<%= s.email %>"><%= s.email %></a></p><% } %>
+<% if (s.address) { %><p><%- richText(s.address) %></p><% } %>
+<%- include('partials/social') %></aside></section>

@@ -1,24 +1,26 @@
-<% const [a, ...b] = s.tagline.split(/(?<=\.)\s+/); const hero = ['chunky', 'plain', 'spicy'].map((x) => products.find((p) => p.slug === x)).filter((p) => p && p.img); %>
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-text">
+<% const [a, ...b] = s.tagline.split(/(?<=\.)\s+/); const f0 = products[0]; %>
+<section class="spin" data-spin style="--c:<%= f0 ? f0.color : '#1d4a9e' %>;--n:<%= products.length %>">
+  <div class="spin-stage">
+    <div class="wrap spin-text">
       <h1><%= a %><% if (b.length) { %> <span><%= b.join(' ') %></span><% } %></h1>
-      <p>Ugandan peanut butter in five flavours, made from locally grown peanuts.</p>
-      <p class="actions"><a class="btn btn-light" href="/shop">Shop peanut butter</a><a class="btn btn-line" href="/partnerships">Partner with us</a></p>
+      <p class="actions"><a class="btn btn-light" href="#buy">Shop peanut butter</a><a class="btn btn-line" href="/partnerships">Partner with us</a></p>
     </div>
-    <div class="hero-jars">
-      <%- include('partials/rays') %>
-      <% hero.forEach((p, i) => { %><img class="jar-<%= i %>" src="<%= p.img.src %>" <% if (p.img.cut) { %>srcset="<%= p.img.small %> 360w, <%= p.img.src %> 720w" sizes="(max-width: 800px) 38vw, 260px" width="720" height="1219"<% } %> alt="Jar of Hashem’s <%= p.name %> peanut butter"><% }) %>
+    <div class="ring"><%- include('partials/rays') %>
+      <% products.forEach((p, i) => { %><div class="ring-item<%= i === 0 ? ' front' : '' %>" data-slug="<%= p.slug %>" data-color="<%= p.color %>" data-ink="<%= p.ink %>">
+        <button type="button" class="ring-jar" aria-label="<%= p.name %>"><%- include('partials/jar', { p, eager: true, sizes: '(max-width: 700px) 45vw, 260px' }) %></button>
+        <div class="ring-card"><h2><%= p.name %></h2><p><%= p.description %></p><%- include('partials/made', { p }) %><a class="btn" href="#flavours" data-go="<%= p.slug %>">See the details</a></div>
+      </div><% }) %>
     </div>
+    <div class="spin-dots"><% products.forEach((p, i) => { %><button type="button" data-to="<%= i %>" <%= i === 0 ? 'aria-current=true' : '' %>><%= p.name %></button><% }) %></div>
   </div>
 </section>
 
-<section class="wrap section">
-  <h2>Five flavours, each made for something different</h2>
-  <div class="tiles"><% products.forEach((p) => { %><%- include('partials/tile', { p }) %><% }) %></div>
-</section>
+<%- include('partials/showcase') %>
 
-<section class="why">
+<section class="wrap section" id="buy"><h2>Take your favourite home</h2><%- include('partials/buy-grid') %></section>
+
+<section class="why decorated">
+  <%- include('partials/scatter', { set: 'band' }) %>
   <div class="wrap section">
     <h2>Why Hashem’s</h2>
     <dl>

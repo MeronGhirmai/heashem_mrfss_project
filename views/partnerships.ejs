@@ -1,11 +1,14 @@
-<section class="page-head"><div class="wrap"><h1>Partnerships</h1><p>We make and sell a real product. We also want to do more with it than we can do alone.</p></div></section>
+<%- include('partials/head', { h: 'Partnerships', sub: 'We make and sell a real product. We also want to do more with it than we can do alone.', art: ['peanut-a', 'kernels', 'peanut-b'], jars: ['plain'] }) %>
+<div class="decorated"><%- include('partials/scatter', { set: 'nuts' }) %>
 <section class="wrap section narrow prose">
 <% if (cofia) { %><h2>Our formal partner <% if (cofiaDraft) { %><span class="draft">Draft</span><% } %></h2><p>We have a formal partnership with COFIA Uganda. It is our only formal partnership today.</p><% } %>
 <h2>What we are open to</h2>
 <ul class="topics"><li>Agriculture</li><li>Nutrition</li><li>Manufacturing</li><li>Skills development</li><li>Grants</li><li>Technical support</li></ul>
 <h2>Start in the right place</h2>
+<p>See <a href="/work-with-us">how to work with us</a>, or go straight to the form.</p>
 <dl class="stack"><div><dt><a href="/contact?type=distributor">Distributors and institutional buyers</a></dt><dd>Stock Hashem’s Peanut Butter in your shop, school or organisation.</dd></div>
 <div><dt><a href="/contact?type=grant">Grant makers and development partners</a></dt><dd>Read <a href="/impact">what we do now and what we plan</a>, then talk to us.</dd></div>
 <div><dt><a href="/contact?type=training">NGOs and institutions</a></dt><dd>Ask about <a href="/training">training and consultancy</a>.</dd></div>
 <div><dt><a href="/contact?type=farmer">Farmer organisations</a></dt><dd>Tell us about your group and what you grow.</dd></div></dl>
-<p class="actions"><a class="btn" href="/contact">Partner with us</a></p></section>
+<p class="actions"><a class="btn" href="/contact">Partner with us</a></p></section></div>
+<%- include('partials/jar-row') %>

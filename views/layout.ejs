@@ -12,6 +12,7 @@
 <link rel="icon" href="/img/icon.png">
 <link rel="preload" href="/fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
 </head>
 <body class="<%= calm ? 'calm' : '' %>">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +35,7 @@
     <nav aria-label="Shop and learn"><h2>For your kitchen</h2><ul>
       <li><a href="/shop">Shop</a></li><li><a href="/kitchen">Hashem’s Kitchen</a></li><li><a href="/food-safety">Food safety and nutrition</a></li><li><a href="/about">About us</a></li></ul></nav>
     <nav aria-label="Work with us"><h2>Work with us</h2><ul>
-      <li><a href="/impact">Our impact</a></li><li><a href="/farmers">Farmers</a></li><li><a href="/training">Training and consultancy</a></li><li><a href="/partnerships">Partnerships</a></li></ul></nav>
+      <li><a href="/impact">Our impact</a></li><li><a href="/work-with-us">Work with us</a></li><li><a href="/training">Training and consultancy</a></li><li><a href="/partnerships">Partnerships</a></li></ul></nav>
     <div><h2>Talk to us</h2><ul>
       <% if (wa) { %><li><a href="<%= waLink('Hello, I have a question about Hashem’s Peanut Butter.') %>">WhatsApp <%= s.whatsapp %></a></li><% } %>
       <% if (s.phone) { %><li><a href="tel:<%= s.phone.replace(/[^+\d]/g, '') %>"><%= s.phone %></a></li><% } %>
@@ -44,6 +45,7 @@
     </div>
   </div>
   <% if (policies.length) { %><div class="wrap foot-policies"><% policies.forEach((p) => { %><a href="/policies/<%= p.slug %>"><%= p.title %></a><% }) %></div><% } %>
+  <% if (s.credit_name) { %><p class="wrap credit">Website designed and built by <% if (s.credit_link) { %><a href="<%= s.credit_link %>" rel="noopener"><%= s.credit_name %></a><% } else { %><%= s.credit_name %><% } %></p><% } %>
 </footer>
 </body>
 </html>

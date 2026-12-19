@@ -1,0 +1,2 @@
+<section class="page-head" style="--c:<%= tone %>"><div class="wrap"><div><h1><%= h %></h1><p><%= sub %></p></div>
+<div class="head-art" aria-hidden="true"><% (locals.jars || []).forEach((j) => { %><img class="head-jar" src="/img/<%= j %>-360.webp" width="360" height="609" alt=""><% }) %><% (locals.art || []).forEach((x, i) => { %><img class="bit bit-<%= i %>" src="/img/bit-<%= x %>.webp" width="320" height="320" alt=""><% }) %></div></div></section>

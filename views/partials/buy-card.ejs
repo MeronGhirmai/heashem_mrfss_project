@@ -1,0 +1,14 @@
+<article class="buy-card">
+  <a class="buy-jar" href="/shop/<%= p.slug %>" aria-label="See <%= p.name %>"><%- include('jar', { p, sizes: '(max-width: 700px) 40vw, 190px' }) %></a>
+  <h3><a href="/shop/<%= p.slug %>"><%= p.name %></a></h3>
+  <p class="buy-desc"><%= p.description %></p>
+  <% if (p.canBuy) { const can = p.variants.filter((v) => v.canBuy); const pick = can[can.length - 1]; %>
+  <form method="post" action="/cart/add">
+    <fieldset><legend class="sr">Size</legend><% can.forEach((v) => { %><label class="size"><input type="radio" name="variant" value="<%= v.id %>" <%= v === pick ? 'checked' : '' %>><span><%= v.label %><b><%= money(v.price) %></b></span></label><% }) %></fieldset>
+    <button class="btn">Add to cart</button>
+  </form>
+  <% } else { %>
+  <ul class="sizes"><% p.variants.forEach((v) => { %><li class="size"><span><%= v.label %><b><%= v.price ? money(v.price) : 'Price coming soon' %></b></span></li><% }) %></ul>
+  <p class="not-yet"><%= p.soldOut ? 'Out of stock' : 'Not on sale online yet' %></p>
+  <% } %>
+</article>

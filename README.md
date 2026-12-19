@@ -14,9 +14,11 @@ Needs Node 24 or newer.
 
 ## How it works
 
-- `app.js` has the pages, cart, checkout and enquiry form. `lib/admin.js` has the admin area. `views/` has the HTML and `public/` the styles, fonts and images.
+- `app.js` has the pages, cart, checkout and enquiry form. `lib/admin.js` has the admin area. `views/` has the HTML and `public/` the styles, scripts, fonts and images.
 - Everything the client edits is in one SQLite database in `DATA_DIR`, next to uploaded photos. `lib/seed.js` fills it the first time only.
 - `PREVIEW_DRAFTS=1` shows unapproved content with a Draft badge. **The live site must use `PREVIEW_DRAFTS=0`.**
+- `public/js/site.js` runs the turning jars, the flavour showcase and the menu. The site still works without it.
+- Prices marked as estimates show in preview only. The live site hides them until they are confirmed in `/admin`.
 - Orders are saved before any email is sent, so a mail fault cannot lose an order.
 - Payment is the fallback from the brief: the customer picks MTN, Airtel or pay on delivery, and the client arranges it after confirming. There is no online payment yet.
 

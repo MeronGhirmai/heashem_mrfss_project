@@ -3,6 +3,7 @@
 Go to your website address and add `/admin`. Log in with the password you were given. It works on a phone.
 
 **Change a price or stock.** Open Products and choose the product. Type the new price in UGX, for example 15000 or 15,000. Press Save product.
+- A price marked "estimate" is our guess, and the live site hides it. Type your real price, or tick "Price confirmed" if the guess is right.
 - An empty price stops online orders for that size.
 - An empty stock box means we do not count stock. If you type a number, it goes down with each order.
 

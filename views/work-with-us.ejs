@@ -1,0 +1,12 @@
+<%- include('partials/head', { h: 'Work with us', sub: 'Grow peanuts, sell our jars, or learn the trade. Start here.', art: ['peanut-a', 'kernels', 'peanut-b'], jars: ['plain-sesame'] }) %>
+<section class="wrap section"><div class="ways">
+<article style="--c:#1d4a9e;--ink:#fff"><h2>Farmer groups</h2><p>We make our products from locally grown peanuts, and we work with organised farmer groups. Tell us where you are and what you grow.</p><a class="btn btn-light" href="/contact?type=farmer">Contact us as a farmer group</a></article>
+<article style="--c:#ef8927;--ink:#1b1512"><h2>Shops and distributors</h2><p>Want Hashem’s on your shelves? Tell us which flavours and how many jars you have in mind.</p><a class="btn btn-light" href="/contact?type=distributor">Ask about stocking us</a></article>
+<article style="--c:#cf2451;--ink:#fff"><h2>Schools and institutions</h2><p>We want peanut butter to be easy to use at school, on bread and in porridge. Talk to us about what you need.</p><a class="btn btn-light" href="/contact?type=distributor">Ask about supply</a></article>
+<article style="--c:#1f4260;--ink:#fff"><h2>Food entrepreneurs</h2><p>We are growing our training and consultancy. Ask about processing, food safety, packaging or costing.</p><a class="btn btn-light" href="/contact?type=training">Ask about training</a></article>
+</div></section>
+<div class="decorated"><%- include('partials/scatter', { set: 'nuts' }) %><section class="wrap section narrow prose">
+<% if (cofia) { %><h2>COFIA Uganda <% if (cofiaDraft) { %><span class="draft">Draft</span><% } %></h2><p>We have a formal partnership with COFIA Uganda.</p><% } %>
+<h2>Why quality starts on the farm</h2><p>Peanuts can become unsafe when they are poorly grown, harvested or stored. Careful work at that stage protects the families who eat them. <a href="/food-safety">Read about food safety</a></p>
+<h2>Where we want to go</h2><p>As our processing capacity grows, we aim to build stronger links between farmers and the market.</p>
+</section></div>

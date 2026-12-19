@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch --env-file-if-exists=.env server.js",
-    "test": "node --test"
+    "test": "node --test --test-force-exit --test-timeout=60000"
   },
   "dependencies": {
     "compression": "^1.8.2",

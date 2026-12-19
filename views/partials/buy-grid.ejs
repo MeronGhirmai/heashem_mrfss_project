@@ -1,0 +1,2 @@
+<% if (drafts && products.some((p) => p.variants.some((v) => v.placeholder))) { %><p class="draft-note"><span class="draft">Draft</span> Sizes and prices are estimates until the client confirms them.</p><% } %>
+<div class="buy-grid"><% products.forEach((p) => { %><%- include('buy-card', { p }) %><% }) %></div>

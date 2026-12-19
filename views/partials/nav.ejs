@@ -1,10 +1,11 @@
 <% const on = (u) => path === u || path.startsWith(u + '/') ? 'aria-current="page"' : ''; %>
-<a href="/shop" <%- on('/shop') %>>Shop</a>
-<a href="/kitchen" <%- on('/kitchen') %>>Hashem’s Kitchen</a>
-<a href="/food-safety" <%- on('/food-safety') %>>Food safety</a>
-<a href="/about" <%- on('/about') %>>About</a>
-<a href="/impact" <%- on('/impact') %>>Impact</a>
-<a href="/farmers" <%- on('/farmers') %>>Farmers</a>
-<a href="/training" <%- on('/training') %>>Training</a>
-<a href="/partnerships" <%- on('/partnerships') %>>Partnerships</a>
-<a href="/contact" <%- on('/contact') %>>Contact</a>
+<ul class="menu">
+  <li><a href="/shop" <%- on('/shop') %>>Shop</a></li>
+  <li class="has-sub"><a href="/kitchen" <%- on('/kitchen') %>>Kitchen</a><button type="button" aria-expanded="false" aria-label="More under Kitchen"></button>
+    <ul><li><a href="/kitchen" <%- on('/kitchen') %>>Recipes</a></li><li><a href="/food-safety" <%- on('/food-safety') %>>Food safety</a></li></ul></li>
+  <li class="has-sub"><a href="/about" <%- on('/about') %>>About Us</a><button type="button" aria-expanded="false" aria-label="More under About Us"></button>
+    <ul><li><a href="/about" <%- on('/about') %>>Our story</a></li><li><a href="/impact" <%- on('/impact') %>>Impact</a></li>
+      <li><a href="/partnerships" <%- on('/partnerships') %>>Partnerships</a>
+        <ul><li><a href="/work-with-us" <%- on('/work-with-us') %>>Work With Us</a></li><li><a href="/training" <%- on('/training') %>>Training</a></li></ul></li></ul></li>
+  <li><a href="/contact" <%- on('/contact') %>>Contact</a></li>
+</ul>

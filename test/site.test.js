@@ -27,7 +27,7 @@ async function start(opts = {}) {
   return { go, jar, sent, db: app.locals.db, stop: () => server.close() };
 }
 const details = { name: 'Test Person', phone: '0700000000', area: 'Kampala', address: 'Near the market', payment: 'mtn' };
-const price = (db, slug, p, stock = null) => db.prepare('UPDATE variants SET price=?,stock=? WHERE product_id=(SELECT id FROM products WHERE slug=?)').run(p, stock, slug);
+const price = (db, slug, p, stock = null) => db.prepare('UPDATE variants SET price=?,stock=?,placeholder=0 WHERE product_id=(SELECT id FROM products WHERE slug=?)').run(p, stock, slug);
 const vid = (db, slug) => db.prepare('SELECT v.id FROM variants v JOIN products p ON p.id=v.product_id WHERE p.slug=?').get(slug).id;
 
 test('every public page loads, every internal link works, live mode shows no drafts', async () => {
@@ -76,7 +76,7 @@ test('order survives an email failure', async () => {
   s.stop();
 });
 
-test('cannot order: no price, too many, or the unconfirmed sesame jar', async () => {
+test('cannot order: estimated price on the live site, too many, or the unconfirmed sesame jar', async () => {
   const s = await start();
   await s.go('/cart/add', { variant: vid(s.db, 'plain') });
   assert.match((await s.go('/cart')).html, /Nothing in here/);
@@ -88,6 +88,18 @@ test('cannot order: no price, too many, or the unconfirmed sesame jar', async ()
   assert.equal((await s.go('/checkout', { ...details, key: 'b' })).to, '/cart');
   assert.equal(s.db.prepare('SELECT count(*) n FROM orders').get().n, 0);
   s.stop();
+});
+
+test('draft mode shows estimates and can order them; the live site hides them', async () => {
+  const d = await start({ previewDrafts: true });
+  assert.match((await d.go('/shop')).html, /UGX 15,000/);
+  await d.go('/cart/add', { variant: vid(d.db, 'plain') });
+  assert.match((await d.go('/cart')).html, /UGX 15,000/);
+  d.stop();
+  const l = await start();
+  assert.ok(!/UGX/.test((await l.go('/shop')).html));
+  assert.equal((await l.go('/farmers')).to, '/work-with-us');
+  l.stop();
 });
 
 test('bad checkout details are explained and input is escaped', async () => {
@@ -117,11 +129,16 @@ test('admin is locked, and the client can edit products, recipes and settings', 
   assert.equal((await s.go('/admin/login', { password: PW }, { origin: 'http://evil.example' })).status, 403);
   assert.equal((await s.go('/admin/login', { password: PW })).to, '/admin');
   const id = vid(s.db, 'plain');
-  const form = () => { const f = new FormData(); for (const [k, v] of Object.entries({ name: 'Plain', description: 'd', visible: 'on', orderable: 'on', [`label_${id}`]: '500 g', [`price_${id}`]: '12,500', [`stock_${id}`]: '', [`active_${id}`]: 'on' })) f.set(k, v); return f; };
+  const small = s.db.prepare("SELECT id FROM variants WHERE product_id=1 AND label='250 g'").get().id;
+  const form = () => { const f = new FormData(); for (const [k, v] of Object.entries({ name: 'Plain', description: 'd', visible: 'on', orderable: 'on', [`label_${id}`]: '500 g', [`price_${id}`]: '12,500', [`stock_${id}`]: '', [`active_${id}`]: 'on', [`label_${small}`]: '250 g', [`price_${small}`]: '8000', [`stock_${small}`]: '', [`active_${small}`]: 'on' })) f.set(k, v); return f; };
   const good = form();
   good.set('photo', new Blob([await sharp({ create: { width: 2000, height: 50, channels: 3, background: 'red' } }).jpeg().toBuffer()]), 'a.jpg');
   assert.match((await s.go('/admin/products/1', good)).to, /saved=1/);
   assert.match((await s.go('/shop')).html, /UGX 12,500/);
+  assert.ok(!(await s.go('/shop')).html.includes('UGX 8,000'), 'an estimate nobody confirmed stays hidden');
+  const tick = form(); tick.set(`confirmed_${small}`, 'on');
+  assert.match((await s.go('/admin/products/1', tick)).to, /saved=1/);
+  assert.match((await s.go('/shop')).html, /UGX 8,000/);
   const photo = s.db.prepare('SELECT photo FROM products WHERE id=1').get().photo;
   assert.equal((await s.go(photo)).status, 200);
   const bad = form(); bad.set('photo', new Blob(['<svg onload=alert(1)>nope']), 'a.jpg');

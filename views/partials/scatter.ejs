@@ -1,0 +1,6 @@
+<% const sets = {
+  band: [['bit-peanut-a', 88, 6, 9, 10], ['bit-kernels', 92, 62, 8, 30], ['bit-peanut-b', 1, 70, 7, -20], ['bit-sesame', 78, 70, 8, 0]],
+  story: [['jar-plain', 4, 4, 9, -9], ['jar-spicy', 84, 10, 9, 8], ['jar-sesame-peanut', 2, 55, 8, 7], ['jar-chunky', 86, 60, 8, -8], ['bit-peanut-a', 9, 38, 7, 0], ['bit-kernels', 80, 42, 6, 20], ['bit-peanut-b', 10, 86, 6, 40], ['bit-sesame', 76, 88, 8, 0], ['bit-peanut-a', 78, 0, 5, 80]],
+  nuts: [['bit-peanut-a', 3, 5, 9, 0], ['bit-peanut-b', 87, 12, 9, 15], ['bit-kernels', 9, 34, 7, 10], ['bit-kernels', 84, 46, 8, 80], ['bit-peanut-b', 4, 62, 8, 70], ['bit-peanut-a', 88, 76, 8, -40], ['bit-sesame', 10, 86, 8, 0]],
+  hot: [['bit-chili-red', 4, 6, 9, 0], ['bit-ginger', 85, 10, 10, 0], ['bit-kernels', 5, 42, 7, 10], ['bit-chili-green', 86, 48, 9, 20], ['bit-sesame', 5, 78, 9, 0], ['bit-peanut-a', 86, 82, 8, 30]],
+}; %><div class="scatter scatter-<%= set %>" aria-hidden="true"><% sets[set].forEach(([f, x, y, w, r], i) => { %><img src="/img/<%= f.startsWith('jar-') ? f.slice(4) + '-360' : f %>.webp" alt="" loading="lazy" style="--x:<%= x %>%;--y:<%= y %>%;--w:<%= w %>rem;--r:<%= r %>deg;--t:<%= 5 + i % 4 %>s"><% }) %></div>

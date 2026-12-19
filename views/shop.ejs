@@ -1,8 +1,5 @@
-<section class="page-head"><div class="wrap"><h1>Shop</h1><p>Pick your flavours and order here. You do not need an account.</p></div></section>
-<section class="wrap section">
-  <div class="tiles"><% products.forEach((p) => { %><%- include('partials/tile', { p }) %><% }) %></div>
-  <% if (!products.some((p) => p.canBuy) && wa) { %><p class="note">Online prices are being set. <a href="<%= waLink('Hello, I would like to buy Hashem’s Peanut Butter. What are your prices?') %>">Ask for prices on WhatsApp</a>.</p><% } %>
-</section>
+<%- include('partials/head', { h: 'Shop', sub: 'Pick your flavours and order here. You do not need an account.', art: ['peanut-a', 'kernels', 'chili-red'], jars: ['spicy', 'plain'] }) %>
+<section class="wrap section" id="buy"><%- include('partials/buy-grid') %></section>
 <% const guide = products.filter((p) => p.bestFor); if (guide.length) { %>
-<section class="wrap section" id="flavours"><h2>Which flavour for what?</h2><%- include('partials/guide', { guide }) %></section><% } %>
+<section class="wrap section slim"><h2>Which flavour for what?</h2><%- include('partials/guide', { guide }) %></section><% } %>
 <section class="wrap section slim"><p class="note"><strong>Buying for a shop, school or organisation?</strong> <a href="/contact?type=distributor">Tell us what you need</a> and we will talk about it directly.</p></section>

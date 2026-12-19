@@ -1,6 +1,0 @@
-<a class="tile<%= p.img && !p.img.cut ? ' tile-flat' : '' %>" href="/shop/<%= p.slug %>" style="--c:<%= p.color %>;--ink:<%= p.ink %>">
-  <span class="tile-img"><% if (p.img) { %><img src="<%= p.img.small %>" alt="" loading="lazy"<% if (p.img.cut) { %> width="360" height="609"<% } %>><% } %></span>
-  <span class="tile-name"><%= p.name %></span>
-  <span class="tile-desc"><%= p.description %></span>
-  <span class="tile-price"><% if (p.canBuy) { %><%= p.multi ? 'From ' : '' %><%= money(p.from) %><% } else if (!p.orderable) { %>Not sold online yet<% } else if (p.soldOut) { %>Out of stock<% } else { %>Ask for the price<% } %></span>
-</a>

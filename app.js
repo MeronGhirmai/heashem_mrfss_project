@@ -24,6 +24,8 @@ const ENQUIRY = {
   other: 'Something else',
 };
 const CUTOUTS = ['plain', 'chunky', 'spicy', 'sesame-peanut', 'plain-sesame'];
+// Background colour for each inner page, taken from the jar labels
+const TONES = { '/kitchen': '#b8470f', '/food-safety': '#b8470f', '/impact': '#1f4260', '/partnerships': '#732e40', '/work-with-us': '#732e40', '/training': '#1f4260' };
 
 export function createApp(config) {
   const db = openDb(config.dataDir);
@@ -63,16 +65,18 @@ export function createApp(config) {
   const settings = () => Object.fromEntries(db.prepare('SELECT key,value FROM settings').all().map((r) => [r.key, r.value]));
   const image = (p) => {
     if (p.photo) return { src: p.photo, small: p.photo, cut: false };
-    if (CUTOUTS.includes(p.slug)) return { src: `/img/${p.slug}-720.webp`, small: `/img/${p.slug}-360.webp`, cut: true };
+    if (CUTOUTS.includes(p.slug)) return { src: `/img/${p.slug}-720.webp`, small: `/img/${p.slug}-360.webp`, open: `/img/${p.slug}-open-720.webp`, openSmall: `/img/${p.slug}-open-360.webp`, cut: true };
     return null;
   };
   const decorate = (p) => {
     const variants = db.prepare('SELECT * FROM variants WHERE product_id=? AND active=1 ORDER BY price IS NULL, price, id').all(p.id)
+      .map((v) => (v.placeholder && !drafts ? { ...v, price: null } : v)) // unconfirmed prices never reach the live site
       .map((v) => ({ ...v, canBuy: !!p.orderable && v.price > 0 && (v.stock === null || v.stock > 0) }));
     const priced = variants.filter((v) => v.price > 0);
     const canBuy = variants.some((v) => v.canBuy);
     return {
-      ...p, variants, canBuy, img: image(p),
+      ...p, variants, canBuy, img: image(p), scene: CUTOUTS.includes(p.slug) ? `/img/scene-${p.slug}.webp` : null,
+      made: p.contents.split(',').map((x) => x.trim()).filter(Boolean),
       from: priced.length ? Math.min(...priced.map((v) => v.price)) : null,
       multi: priced.length > 1,
       soldOut: !!p.orderable && priced.length > 0 && !canBuy,
@@ -96,7 +100,7 @@ export function createApp(config) {
       const qty = Math.min(MAX_QTY, Math.floor(Number(q)));
       if (!(qty > 0)) continue;
       const v = db.prepare(`SELECT v.*, p.name, p.slug, p.color, p.ink, p.allergy, p.photo FROM variants v JOIN products p ON p.id=v.product_id
-        WHERE v.id=? AND v.active=1 AND p.visible=1 AND p.orderable=1 AND v.price>0`).get(Number(id) || 0);
+        WHERE v.id=? AND v.active=1 AND p.visible=1 AND p.orderable=1 AND v.price>0 AND (v.placeholder=0 OR ?)`).get(Number(id) || 0, drafts ? 1 : 0);
       if (v) items.push({ ...v, img: image(v), qty, short: v.stock !== null && v.stock < qty, total: v.price * qty });
     }
     return { items, count: items.reduce((a, i) => a + i.qty, 0), subtotal: items.reduce((a, i) => a + i.total, 0) };
@@ -114,7 +118,7 @@ export function createApp(config) {
         path: req.path, siteUrl: config.siteUrl, cart: readCart(req), policies: policies(), areas: deliveryAreas(s),
         cofia: s.cofia_approved === '1' || drafts, cofiaDraft: s.cofia_approved !== '1',
         waLink: (text) => `https://wa.me/${wa}?text=${encodeURIComponent(text)}`,
-        desc: '', title: '', calm: false, ...data,
+        desc: '', title: '', calm: false, tone: TONES[`/${req.path.split('/')[1]}`] || '#1d4a9e', ...data,
       };
       const body = await view(name, base);
       const html = await view(name.startsWith('admin/') ? 'admin/layout' : 'layout', { ...base, body });
@@ -149,10 +153,11 @@ export function createApp(config) {
     ['about', 'About us', 'Baruch Hashem is a Ugandan-owned peanut value-addition company, established in 2022.', false],
     ['food-safety', 'Food safety and nutrition', 'Why it matters how peanuts are grown, stored and processed, and what to ask about the food you buy.', false],
     ['impact', 'Our impact', 'What Baruch Hashem is doing now, and what it plans to do next.', true],
-    ['farmers', 'Farmers', 'How Baruch Hashem works with organised farmer groups.', true],
+    ['work-with-us', 'Work with us', 'For farmer groups, shops, schools and organisations that want to work with Baruch Hashem.', true],
     ['training', 'Training and consultancy', 'Practical training in peanut processing, food safety, product development and business planning.', true],
     ['partnerships', 'Partnerships', 'The kinds of collaboration Baruch Hashem is open to.', true],
   ]) app.get(`/${name}`, (req, res) => res.page(name, { title, desc, calm }));
+  app.get('/farmers', (req, res) => res.redirect(301, '/work-with-us'));
   app.get('/policies/:slug', (req, res, next) => {
     const p = db.prepare('SELECT * FROM pages WHERE slug=?').get(req.params.slug);
     if (!p || !(p.approved || drafts)) return next();
@@ -298,7 +303,7 @@ export function createApp(config) {
   app.use('/admin', adminRouter({ db, config, secure, secret: randomBytes(32) }));
   app.get('/robots.txt', (req, res) => res.type('text').send(drafts ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nDisallow: /admin\nDisallow: /order\nSitemap: ${config.siteUrl}/sitemap.xml\n`));
   app.get('/sitemap.xml', (req, res) => {
-    const urls = ['/', '/shop', '/kitchen', '/about', '/food-safety', '/impact', '/farmers', '/training', '/partnerships', '/contact',
+    const urls = ['/', '/shop', '/kitchen', '/about', '/food-safety', '/impact', '/work-with-us', '/training', '/partnerships', '/contact',
       ...products().map((p) => `/shop/${p.slug}`), ...recipes().map((r) => `/kitchen/${r.slug}`)];
     res.type('xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${escapeHtml(config.siteUrl + u)}</loc></url>`).join('')}</urlset>`);
   });

@@ -1,5 +1,5 @@
 <section class="product" style="--c:<%= p.color %>;--ink:<%= p.ink %>">
-  <div class="product-stage<%= p.scene ? ' scene' : ' flat' %>"><% if (p.scene && !p.photo) { %><img src="<%= p.scene %>" width="1280" height="1080" alt="Hashem’s <%= p.name %> with the ingredients it is made with"><% } else if (p.img) { %><img src="<%= p.img.src %>" alt="Hashem’s <%= p.name %>"><% } %></div>
+  <div class="product-stage<%= p.stage ? ' scene' : ' flat' %>"><% if (p.stage) { %><%- include('partials/stage', { p, alt: `Hashem’s ${p.name} with the ingredients it is made with` }) %><% } else if (p.img) { %><img src="<%= p.img.src %>" alt="Hashem’s <%= p.name %>"><% } %></div>
   <div class="product-info">
     <p class="crumb"><a href="/shop">Shop</a></p>
     <h1><%= p.name %></h1>

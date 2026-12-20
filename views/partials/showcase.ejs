@@ -2,7 +2,7 @@
 <section class="show" id="flavours" data-show aria-label="Meet the flavours">
   <div class="show-panels" aria-live="polite"><% products.forEach((p) => { %>
     <article class="show-panel" data-panel="<%= p.slug %>" style="--c:<%= p.color %>" <%= p === first ? '' : 'hidden' %>>
-      <div class="show-scene"><% if (p.scene) { %><img src="<%= p.scene %>" width="1280" height="1080" loading="lazy" alt="A jar of <%= p.name %> on a wooden table, surrounded by <%= p.made.join(', ').toLowerCase() %>"><% } else { %><%- include('jar', { p, alt: p.name }) %><% } %></div>
+      <div class="show-scene"><% if (p.stage) { %><%- include('stage', { p, lazy: true, alt: `A jar of ${p.name} on a wooden table, surrounded by ${p.made.join(', ').toLowerCase()}` }) %><% } else if (p.photo) { %><img class="show-photo" src="<%= p.img.src %>" alt="<%= p.name %>" loading="lazy"><% } else { %><%- include('jar', { p, alt: p.name }) %><% } %></div>
       <div class="show-info">
         <h2><%= p.name %></h2>
         <p class="lead"><%= p.description %></p>
@@ -15,6 +15,6 @@
     </article><% }) %>
   </div>
   <nav class="stack-nav" aria-label="Choose a flavour"><% products.forEach((p) => { %>
-    <a href="/shop/<%= p.slug %>" data-pick="<%= p.slug %>" style="--c:<%= p.color %>;--ink:<%= p.ink %>" <%= p === first ? 'aria-current=true' : '' %>><%- include('jar', { p, sizes: '70px' }) %><span><%= p.name %></span></a><% }) %>
+    <a href="/shop/<%= p.slug %>" data-pick="<%= p.slug %>" style="--c:<%= p.color %>;--ink:<%= p.ink %>" <%= p === first ? 'aria-current=true' : '' %>><span class="mini tilt"><%- include('bits', { p, set: 'mini' }) %><%- include('jar', { p, sizes: '70px' }) %></span><span><%= p.name %></span></a><% }) %>
   </nav>
 </section>

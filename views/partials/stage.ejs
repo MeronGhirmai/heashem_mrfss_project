@@ -1,0 +1,12 @@
+<% const st = p.stage; %>
+<div class="stage">
+  <div class="stage-box">
+    <img class="stage-bg" src="<%= st.bg %>" width="1280" height="1080" alt="<%= alt %>" <%- locals.lazy ? 'loading="lazy"' : '' %>>
+    <div class="stage-jar tilt" style="left:<%= st.x %>%;top:<%= st.y %>%;width:<%= st.w %>%">
+      <%- include('bits', { p, set: 'big' }) %>
+      <%- include('jar', { p, sizes: '(max-width: 700px) 60vw, 440px', eager: !locals.lazy }) %>
+      <% if (st.front) { %><img class="stage-front" src="<%= st.front %>" alt="" aria-hidden="true"><% } %>
+      <span class="glare" aria-hidden="true" style="--m:url(<%= p.img.openSmall %>)"></span>
+    </div>
+  </div>
+</div>

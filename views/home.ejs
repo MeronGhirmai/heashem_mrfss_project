@@ -1,17 +1,23 @@
-<% const [a, ...b] = s.tagline.split(/(?<=\.)\s+/); const f0 = products[0]; %>
+<%
+const f0 = products[0];
+%>
 <section class="spin" data-spin style="--c:<%= f0 ? f0.color : '#1d4a9e' %>;--n:<%= products.length %>">
   <div class="spin-stage">
-    <div class="wrap spin-text">
-      <h1><%= a %><% if (b.length) { %> <span><%= b.join(' ') %></span><% } %></h1>
-      <p class="actions"><a class="btn btn-light" href="#buy">Shop peanut butter</a><a class="btn btn-line" href="/partnerships">Partner with us</a></p>
-    </div>
+    <h1 class="sr"><%= s.tagline %></h1>
+    <p class="actions spin-actions">
+      <a class="btn btn-light" href="#buy">Shop peanut butter</a>
+      <a class="btn btn-line spin-cart" href="/cart"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2.2l2.3 10.6a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></svg>Cart<% if (cart.count) { %> <b><%= cart.count %><span class="sr"> items</span></b><% } %></a>
+    </p>
     <div class="ring"><%- include('partials/rays') %>
       <% products.forEach((p, i) => { %><div class="ring-item<%= i === 0 ? ' front' : '' %>" data-slug="<%= p.slug %>" data-color="<%= p.color %>" data-ink="<%= p.ink %>">
-        <button type="button" class="ring-jar" aria-label="<%= p.name %>"><%- include('partials/jar', { p, eager: true, sizes: '(max-width: 700px) 45vw, 260px' }) %></button>
-        <div class="ring-card"><h2><%= p.name %></h2><p><%= p.description %></p><%- include('partials/made', { p }) %><a class="btn" href="#flavours" data-go="<%= p.slug %>">See the details</a></div>
+        <button type="button" class="ring-jar" aria-label="<%= p.name %>">
+          <%- include('partials/bits', { p, set: 'big', eager: true }) %>
+          <%- include('partials/jar', { p, eager: true, sizes: '(max-width: 700px) 60vw, 340px' }) %>
+          <% if (p.img && p.img.cut) { %><span class="glare" aria-hidden="true" style="--m:url(<%= p.img.openSmall %>)"></span><% } %>
+        </button>
+        <% if (p.img) { %><img class="mirror" src="<%= p.img.cut ? p.img.openSmall : p.img.src %>" alt="" aria-hidden="true"><% } %>
       </div><% }) %>
     </div>
-    <div class="spin-dots"><% products.forEach((p, i) => { %><button type="button" data-to="<%= i %>" <%= i === 0 ? 'aria-current=true' : '' %>><%= p.name %></button><% }) %></div>
   </div>
 </section>
 

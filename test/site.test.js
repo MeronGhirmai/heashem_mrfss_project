@@ -92,7 +92,7 @@ test('cannot order: estimated price on the live site, too many, or the unconfirm
 
 test('draft mode shows estimates and can order them; the live site hides them', async () => {
   const d = await start({ previewDrafts: true });
-  assert.match((await d.go('/shop')).html, /UGX 15,000/);
+  assert.match((await d.go('/shop')).html, /UGX<\/small> 15,000/);
   await d.go('/cart/add', { variant: vid(d.db, 'plain') });
   assert.match((await d.go('/cart')).html, /UGX 15,000/);
   d.stop();
@@ -134,11 +134,11 @@ test('admin is locked, and the client can edit products, recipes and settings', 
   const good = form();
   good.set('photo', new Blob([await sharp({ create: { width: 2000, height: 50, channels: 3, background: 'red' } }).jpeg().toBuffer()]), 'a.jpg');
   assert.match((await s.go('/admin/products/1', good)).to, /saved=1/);
-  assert.match((await s.go('/shop')).html, /UGX 12,500/);
-  assert.ok(!(await s.go('/shop')).html.includes('UGX 8,000'), 'an estimate nobody confirmed stays hidden');
+  assert.match((await s.go('/shop')).html, /UGX<\/small> 12,500/);
+  assert.ok(!(await s.go('/shop')).html.includes('8,000'), 'an estimate nobody confirmed stays hidden');
   const tick = form(); tick.set(`confirmed_${small}`, 'on');
   assert.match((await s.go('/admin/products/1', tick)).to, /saved=1/);
-  assert.match((await s.go('/shop')).html, /UGX 8,000/);
+  assert.match((await s.go('/shop')).html, /UGX<\/small> 8,000/);
   const photo = s.db.prepare('SELECT photo FROM products WHERE id=1').get().photo;
   assert.equal((await s.go(photo)).status, 200);
   const bad = form(); bad.set('photo', new Blob(['<svg onload=alert(1)>nope']), 'a.jpg');

@@ -3,6 +3,7 @@ import compression from 'compression';
 import ejs from 'ejs';
 import path from 'node:path';
 import { randomBytes } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { openDb, tx } from './lib/db.js';
 import { createMailer } from './lib/mail.js';
@@ -24,6 +25,8 @@ const ENQUIRY = {
   other: 'Something else',
 };
 const CUTOUTS = ['plain', 'chunky', 'spicy', 'sesame-peanut', 'plain-sesame'];
+// where the jar stands in each table picture, in % of the picture, and whether something lies in front of it
+const STAGES = JSON.parse(readFileSync(new URL('./lib/stages.json', import.meta.url), 'utf8'));
 // Background colour for each inner page, taken from the jar labels
 const TONES = { '/kitchen': '#b8470f', '/food-safety': '#b8470f', '/impact': '#1f4260', '/partnerships': '#732e40', '/work-with-us': '#732e40', '/training': '#1f4260' };
 
@@ -75,7 +78,7 @@ export function createApp(config) {
     const priced = variants.filter((v) => v.price > 0);
     const canBuy = variants.some((v) => v.canBuy);
     return {
-      ...p, variants, canBuy, img: image(p), scene: CUTOUTS.includes(p.slug) ? `/img/scene-${p.slug}.webp` : null,
+      ...p, variants, canBuy, img: image(p), stage: !p.photo && STAGES[p.slug] ? { ...STAGES[p.slug], bg: `/img/stage-${p.slug}.webp`, front: STAGES[p.slug].front ? `/img/stage-${p.slug}-front.webp` : null } : null,
       made: p.contents.split(',').map((x) => x.trim()).filter(Boolean),
       from: priced.length ? Math.min(...priced.map((v) => v.price)) : null,
       multi: priced.length > 1,

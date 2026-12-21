@@ -46,23 +46,14 @@ function tiltJar(j, nx = 0, ny = 0) {
 }
 const pointAt = (j, e) => { const b = j.getBoundingClientRect(); tiltJar(j, clamp(((e.clientX - b.left) / b.width) * 2 - 1), clamp(((e.clientY - b.top) / b.height) * 2 - 1)); };
 
-// the big jar in each table picture: point at it (or tap it) and it opens
-$$('.stage').forEach((st) => {
-  const j = st.querySelector('.stage-jar'); let touch = false;
-  st.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { openJar(st, true); pointAt(j, e); } });
-  st.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { openJar(st, false); tiltJar(j); } });
-  st.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });
-  st.addEventListener('click', () => { if (touch) openJar(st, !st.classList.contains('open')); });
-});
-document.addEventListener('pointerdown', (e) => { $$('.stage.open').forEach((st) => { if (!st.contains(e.target)) openJar(st, false); }); });
-
 /* ---- flavour showcase ---- */
 const show = document.querySelector('[data-show]');
 function pick(slug) {
   if (!show || !show.querySelector(`[data-panel="${slug}"]`)) return;
   $$('[data-panel]', show).forEach((p) => { p.hidden = p.dataset.panel !== slug; });
   $$('[data-pick]', show).forEach((a) => (a.dataset.pick === slug ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-  $$('.stage.open', show).forEach((st) => { openJar(st, false); tiltJar(st.querySelector('.stage-jar')); });
+  // the chosen jar in the menu stays tilted and open, with its name showing
+  $$('[data-pick]', show).forEach((a) => openJar(a.querySelector('.mini'), a.dataset.pick === slug));
 }
 if (show) {
   const picks = $$('[data-pick]', show);
@@ -70,9 +61,10 @@ if (show) {
   picks.forEach((a) => {
     const m = a.querySelector('.mini');
     a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') openJar(m, true); });
-    a.addEventListener('pointerleave', () => openJar(m, false));
+    const chosen = () => a.hasAttribute('aria-current');
+    a.addEventListener('pointerleave', () => { if (!chosen()) openJar(m, false); });
     a.addEventListener('focus', () => { if (a.matches(':focus-visible')) openJar(m, true); });
-    a.addEventListener('blur', () => openJar(m, false));
+    a.addEventListener('blur', () => { if (!chosen()) openJar(m, false); });
   });
   picks.forEach((a, i) => {
     a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); pick(a.dataset.pick); });
@@ -153,15 +145,19 @@ if (spin) {
     // a mouse opens the front jar by pointing at it; a finger taps once to open and again for the details
     const point = (e) => {
       if (e.pointerType !== 'mouse' || !isFront(el)) return;
-      setOpen(el, true);
+      clearTimeout(shut); setOpen(el, true);
       const b = jar.getBoundingClientRect();
       tilt(el, Math.max(-1, Math.min(1, ((e.clientX - b.left) / b.width) * 2 - 1)), Math.max(-1, Math.min(1, ((e.clientY - b.top) / b.height) * 2 - 1)));
     };
+    // the card beside the jar is part of the same hover, so you can move onto it and use it
+    let shut = 0;
+    const stay = () => clearTimeout(shut);
     jar.addEventListener('pointerenter', point);
     jar.addEventListener('pointermove', point);
-    jar.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') setOpen(el, false); });
-    jar.addEventListener('focus', () => { if (isFront(el) && jar.matches(':focus-visible')) setOpen(el, true); });
-    jar.addEventListener('blur', () => setOpen(el, false));
+    el.addEventListener('pointerenter', stay);
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') shut = setTimeout(() => setOpen(el, false), 220); });
+    el.addEventListener('focusin', (e) => { stay(); if (isFront(el) && (e.target !== jar || jar.matches(':focus-visible'))) setOpen(el, true); });
+    el.addEventListener('focusout', (e) => { if (!el.contains(e.relatedTarget)) setOpen(el, false); });
     jar.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });
     jar.addEventListener('click', () => {
       if (!isFront(el)) { goTo(i); return; }
@@ -171,3 +167,23 @@ if (spin) {
   });
   document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.ring-item.front')) items.forEach((el) => setOpen(el, false)); });
 }
+
+/* ---- the header stays while you are in the first section, then gets out of the way; an arrow takes you back up ---- */
+const firstPart = document.querySelector('main > *');
+const head = document.querySelector('.site-head');
+const menuOpen = () => document.querySelector('.nav-small[open]');
+let headRaf = 0;
+const place = () => {
+  headRaf = 0;
+  const past = firstPart ? firstPart.getBoundingClientRect().bottom < head.offsetHeight + 8 : false;
+  document.body.classList.toggle('head-away', past && !menuOpen() && !head.contains(document.activeElement));
+  document.body.classList.toggle('scrolled', scrollY > innerHeight * .8);
+};
+addEventListener('scroll', () => { if (!headRaf) headRaf = requestAnimationFrame(place); }, { passive: true });
+head.addEventListener('focusin', place);
+place();
+document.querySelector('.to-top')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+  document.querySelector('.pennant')?.focus({ preventScroll: true });
+});

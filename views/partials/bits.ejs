@@ -1,10 +1,10 @@
 <%
 // where each ingredient lands, from the mouth of the jar, in % of the jar's width: [x, y, turn, in front of the jar]
 const SLOTS = {
-  big: [[-66, 2, -25, 1], [68, -8, 30, 0], [-76, 56, 15, 0], [74, 68, -40, 1], [-46, -24, 60, 0], [48, -28, -15, 1], [-72, 118, 35, 1], [76, 130, -60, 0]],
-  mini: [[-82, 20, -25, 1], [-40, -50, 40, 0], [70, 4, 30, 1]],
+  big: [[-58, 4, -25, 1], [60, -6, 30, 0], [-64, 50, 15, 0], [62, 60, -40, 1], [-36, -20, 60, 0], [38, -24, -15, 1], [-62, 104, 35, 1], [64, 112, -60, 0]],
+  mini: [[-70, 18, -25, 0], [-34, -44, 40, 0], [64, 6, 30, 0]],
 };
-const SIZE = { shell0: 34, shell2: 30, shell4: 32, kernel: 17, half: 19, chunk: 15, sesame: 26, 'chili-red': 52, 'chili-green': 50, ginger: 44, slice: 22 };
+const SIZE = { shell0: 34, shell2: 30, shell4: 32, kernel: 17, half: 19, chunk: 15, sesame: 26, 'chili-red': 52, 'chili-green': 50, ginger: 26, slice: 22 };
 const MIX = {
   plain: ['shell0', 'kernel', 'shell2', 'half', 'kernel', 'shell4', 'half', 'kernel'],
   chunky: ['chunk', 'shell0', 'half', 'kernel', 'chunk', 'shell2', 'chunk', 'half'],
@@ -12,5 +12,5 @@ const MIX = {
   spicy: ['chili-red', 'ginger', 'kernel', 'chili-green', 'slice', 'shell0', 'chili-red', 'half'],
   'plain-sesame': ['sesame', 'half', 'sesame', 'kernel', 'sesame', 'sesame', 'shell4', 'sesame'],
 };
-const mix = MIX[p.slug] || MIX.plain; const grow = set === 'mini' ? 1.5 : 1;
+const mix = MIX[p.slug] || MIX.plain; const grow = set === 'mini' ? .8 : .5;
 %><span class="burst" aria-hidden="true"><% SLOTS[set].forEach(([x, y, r, up], k) => { const b = mix[k]; %><span class="bit<%= up ? ' up' : '' %>" data-x="<%= x %>" data-y="<%= y %>" data-r="<%= r %>" style="--w:<%= SIZE[b] * grow %>;--d:<%= k %>"><img src="/img/i-<%= b %>.webp" alt="" decoding="async" <%- locals.eager ? 'fetchpriority="low"' : 'loading="lazy"' %>></span><% }) %></span>

@@ -1,20 +1,21 @@
 <% const first = products[0]; %>
 <section class="show" id="flavours" data-show aria-label="Meet the flavours">
   <div class="show-panels" aria-live="polite"><% products.forEach((p) => { %>
-    <article class="show-panel" data-panel="<%= p.slug %>" style="--c:<%= p.color %>" <%= p === first ? '' : 'hidden' %>>
-      <div class="show-scene"><% if (p.stage) { %><%- include('stage', { p, lazy: true, alt: `A jar of ${p.name} on a wooden table, surrounded by ${p.made.join(', ').toLowerCase()}` }) %><% } else if (p.photo) { %><img class="show-photo" src="<%= p.img.src %>" alt="<%= p.name %>" loading="lazy"><% } else { %><%- include('jar', { p, alt: p.name }) %><% } %></div>
+    <article class="show-panel" data-panel="<%= p.slug %>" style="--c:<%= p.color %>;<%= p.tones %>" <%= p === first ? '' : 'hidden' %>>
+      <div class="show-scene"><% if (p.scene) { %><img src="<%= p.scene %>" width="1280" height="1080" loading="lazy" alt="A jar of <%= p.name %> next to <%= p.made.join(', ').toLowerCase() %>"><% } else if (p.photo) { %><img src="<%= p.img.src %>" alt="<%= p.name %>" loading="lazy"><% } else { %><%- include('jar', { p, alt: p.name }) %><% } %></div>
       <div class="show-info">
         <h2><%= p.name %></h2>
         <p class="lead"><%= p.description %></p>
         <%- include('made', { p }) %>
         <% if (p.bestFor) { %><p><b>Best for</b> <%= p.bestFor %> <% if (!p.best_for_approved) { %><span class="draft">Draft</span><% } %></p><% } %>
         <% if (p.allergy) { %><p><b>Allergy note</b> <%= p.allergy %></p><% } %>
-        <p class="show-price"><%- include('price', { p }) %></p>
-        <p class="actions"><a class="btn" href="<%= p.canBuy ? '#buy' : '/shop/' + p.slug %>"><%= p.canBuy ? 'Choose a size' : 'More about this jar' %></a><% if (p.canBuy) { %><a class="btn btn-line-dark" href="/shop/<%= p.slug %>">More about this jar</a><% } %></p>
+        <% const priced = p.variants.filter((v) => v.price > 0); %>
+        <% if (priced.length) { %><p class="show-price"><% priced.forEach((v) => { %><span><small><%= v.label %></small> <%= money(v.price) %></span><% }) %></p><% } else { %><p class="show-price"><%- include('price', { p }) %></p><% } %>
+        <p class="actions"><a class="btn btn-tone" href="<%= p.canBuy ? '#buy' : '/shop/' + p.slug %>"><%= p.canBuy ? 'Choose a size' : 'More about this jar' %></a><% if (p.canBuy) { %><a class="btn btn-line-dark" href="/shop/<%= p.slug %>">More about this jar</a><% } %></p>
       </div>
     </article><% }) %>
   </div>
   <nav class="stack-nav" aria-label="Choose a flavour"><% products.forEach((p) => { %>
-    <a href="/shop/<%= p.slug %>" data-pick="<%= p.slug %>" style="--c:<%= p.color %>;--ink:<%= p.ink %>" <%= p === first ? 'aria-current=true' : '' %>><span class="mini tilt"><%- include('bits', { p, set: 'mini' }) %><%- include('jar', { p, sizes: '70px' }) %></span><span><%= p.name %></span></a><% }) %>
+    <a href="/shop/<%= p.slug %>" data-pick="<%= p.slug %>" style="--c:<%= p.color %>;--ink:<%= p.ink %>" <%= p === first ? 'aria-current=true' : '' %>><span class="mini<%= p === first ? ' open' : '' %>"><%- include('bits', { p, set: 'mini' }) %><%- include('jar', { p, sizes: '70px' }) %></span><span><%= p.name %></span></a><% }) %>
   </nav>
 </section>

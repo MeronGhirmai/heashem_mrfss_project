@@ -1,0 +1,11 @@
+<%
+// price on top, then a small size switch with the cart button beside it
+const can = p.canBuy ? p.variants.filter((v) => v.canBuy) : p.variants.filter((v) => v.price > 0);
+const pick = can[can.length - 1];
+%><% if (can.length) { %><form class="buy-pick" <%- p.canBuy ? 'method="post" action="/cart/add"' : '' %>>
+  <p class="buy-price"><% can.forEach((v) => { %><span><small>UGX</small> <%= money(v.price).replace(/^UGX\s*/, '') %></span><% }) %></p>
+  <div class="pick-row">
+    <fieldset class="switch" style="--n:<%= can.length %>"><legend class="sr">Size</legend><% can.forEach((v) => { %><label><input type="radio" name="variant" value="<%= v.id %>" <%= v === pick ? 'checked' : '' %>><span><%= v.label %></span></label><% }) %></fieldset>
+    <button class="cart-btn" <%- p.canBuy ? `aria-label="Add ${p.name} to cart"` : 'disabled aria-label="Not on sale online yet"' %>><%- include('cart-icon') %><span>Add</span></button>
+  </div>
+</form><% } %>

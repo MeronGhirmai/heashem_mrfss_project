@@ -3,7 +3,6 @@ import compression from 'compression';
 import ejs from 'ejs';
 import path from 'node:path';
 import { randomBytes } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { openDb, tx } from './lib/db.js';
 import { createMailer } from './lib/mail.js';
@@ -25,8 +24,12 @@ const ENQUIRY = {
   other: 'Something else',
 };
 const CUTOUTS = ['plain', 'chunky', 'spicy', 'sesame-peanut', 'plain-sesame'];
-// where the jar stands in each table picture, in % of the picture, and whether something lies in front of it
-const STAGES = JSON.parse(readFileSync(new URL('./lib/stages.json', import.meta.url), 'utf8'));
+// the lighter and darker stripe on each label: light for ingredient pills and the size switch, dark for buttons
+const STRIPES = {
+  plain: ['#9ab8ec', '#1e46a0'], chunky: ['#a9c2d4', '#1f4260'], 'sesame-peanut': ['#fcc98c', '#b85a10'],
+  spicy: ['#f7a8be', '#b81c48'], 'plain-sesame': ['#d9a9b5', '#5e2233'],
+};
+const inkOn = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? '#1b1512' : '#ffffff'; };
 // Background colour for each inner page, taken from the jar labels
 const TONES = { '/kitchen': '#b8470f', '/food-safety': '#b8470f', '/impact': '#1f4260', '/partnerships': '#732e40', '/work-with-us': '#732e40', '/training': '#1f4260' };
 
@@ -78,7 +81,8 @@ export function createApp(config) {
     const priced = variants.filter((v) => v.price > 0);
     const canBuy = variants.some((v) => v.canBuy);
     return {
-      ...p, variants, canBuy, img: image(p), stage: !p.photo && STAGES[p.slug] ? { ...STAGES[p.slug], bg: `/img/stage-${p.slug}.webp`, front: STAGES[p.slug].front ? `/img/stage-${p.slug}-front.webp` : null } : null,
+      ...p, variants, canBuy, img: image(p), scene: !p.photo && CUTOUTS.includes(p.slug) ? `/img/scene-${p.slug}.webp` : null,
+      tones: ((l, d) => `--c2:${l};--i2:${inkOn(l)};--c3:${d};--i3:${inkOn(d)}`)(...(STRIPES[p.slug] || [p.color, p.color])),
       made: p.contents.split(',').map((x) => x.trim()).filter(Boolean),
       from: priced.length ? Math.min(...priced.map((v) => v.price)) : null,
       multi: priced.length > 1,

@@ -14,14 +14,15 @@
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/site.js" defer></script>
 </head>
-<body class="<%= calm ? 'calm' : '' %>">
+<body id="top" class="<%= calm ? 'calm' : '' %>">
 <a class="skip" href="#main">Skip to content</a>
 <% if (drafts) { %><p class="preview-bar">Preview. Anything marked <span class="draft">Draft</span> is waiting for the client’s approval and will not show on the live site.</p><% } %>
 <header class="site-head">
   <div class="wrap">
     <a class="pennant" href="/"><img src="/img/logo.webp" alt="Hashem’s Peanut Butter, home" width="320" height="320"></a>
     <nav class="nav-wide" aria-label="Main"><%- include('partials/nav') %></nav>
-    <a class="cart-link" href="/cart">Cart<% if (cart.count) { %> <b><%= cart.count %></b><% } %></a>
+    <a class="btn btn-shop" href="<%= path === '/' ? '#buy' : '/shop' %>">Shop</a>
+    <a class="cart-link" href="/cart" aria-label="Cart<%= cart.count ? `, ${cart.count} items` : '' %>"><%- include('partials/cart-icon') %><% if (cart.count) { %><b aria-hidden="true"><%= cart.count %></b><% } %></a>
     <details class="nav-small"><summary>Menu</summary><nav aria-label="Main, small screen"><%- include('partials/nav') %></nav></details>
   </div>
 </header>
@@ -47,5 +48,6 @@
   <% if (policies.length) { %><div class="wrap foot-policies"><% policies.forEach((p) => { %><a href="/policies/<%= p.slug %>"><%= p.title %></a><% }) %></div><% } %>
   <% if (s.credit_name) { %><p class="wrap credit">Website designed and built by <% if (s.credit_link) { %><a href="<%= s.credit_link %>" rel="noopener"><%= s.credit_name %></a><% } else { %><%= s.credit_name %><% } %></p><% } %>
 </footer>
+<a class="to-top" href="#top" aria-label="Back to the top"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </body>
 </html>
